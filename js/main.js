@@ -94,20 +94,51 @@ revealElements.forEach(function (el) {
 // ===== 5. ZOOM PHOTO PRODUIT =====
 const zoomBox = document.querySelector('.product-img');
 
-// La photo suit la souris
-zoomBox.addEventListener('mousemove', function (e) {
+function setZoomOrigin(clientX, clientY) {
   const rect = zoomBox.getBoundingClientRect();
-  const x = ((e.clientX - rect.left) / rect.width) * 100;
-  const y = ((e.clientY - rect.top) / rect.height) * 100;
+  const x = ((clientX - rect.left) / rect.width) * 100;
+  const y = ((clientY - rect.top) / rect.height) * 100;
   productPhoto.style.transformOrigin = x + '% ' + y + '%';
-});
+}
 
-// Zoom quand la souris entre, dézoom quand elle sort
+// --- Ordinateur : la souris ---
+zoomBox.addEventListener('mousemove', function (e) {
+  setZoomOrigin(e.clientX, e.clientY);
+});
 zoomBox.addEventListener('mouseenter', function () {
   zoomBox.classList.add('zoomed');
 });
 zoomBox.addEventListener('mouseleave', function () {
   zoomBox.classList.remove('zoomed');
+});
+
+// --- Téléphone : le doigt ---
+let touchMoved = false;
+
+zoomBox.addEventListener('touchstart', function (e) {
+  touchMoved = false;
+  if (zoomBox.classList.contains('zoomed')) {
+    setZoomOrigin(e.touches[0].clientX, e.touches[0].clientY);
+  }
+}, { passive: true });
+
+zoomBox.addEventListener('touchmove', function (e) {
+  touchMoved = true;
+  // Si c'est zoomé : on se déplace dans la photo au lieu de faire défiler la page
+  if (zoomBox.classList.contains('zoomed')) {
+    e.preventDefault();
+    setZoomOrigin(e.touches[0].clientX, e.touches[0].clientY);
+  }
+}, { passive: false });
+
+zoomBox.addEventListener('touchend', function (e) {
+  // Un simple appui (sans glisser) = zoomer ou dézoomer
+  if (!touchMoved) {
+    const t = e.changedTouches[0];
+    setZoomOrigin(t.clientX, t.clientY);
+    zoomBox.classList.toggle('zoomed');
+  }
+  e.preventDefault(); // évite que le téléphone simule aussi la souris
 });
 
 
