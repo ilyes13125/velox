@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 
   <!-- Design -->
-      <script src="js/main.js?v=3"></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -20,8 +20,8 @@
   <header class="header">
     <a href="#" class="logo">VELOX</a>
     <nav class="nav">
-      <a href="#ventajas">Ventajas</a>
       <a href="#producto">Producto</a>
+      <a href="#ventajas">Ventajas</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a href="#producto" class="btn btn-small">Comprar</a>
@@ -39,8 +39,8 @@
       </div>
     </div>
 
-        <div class="hero-visual">
-            <svg class="car-lines" viewBox="0 0 800 300" aria-hidden="true">
+    <div class="hero-visual">
+      <svg class="car-lines" viewBox="0 0 800 300" aria-hidden="true">
         <!-- Lignes de vitesse -->
         <path class="line soft" d="M 0 150 L 30 150 M 5 175 L 42 175 M 12 200 L 38 200" />
         <!-- Carrosserie -->
@@ -96,12 +96,13 @@
           <div class="hand hour" id="hand-hour"></div>
           <div class="hand minute" id="hand-minute"></div>
           <div class="hand second" id="hand-second"></div>
-                    <div class="center"></div>
+          <div class="center"></div>
         </div>
       </div>
       <button class="night-btn" id="night-btn">🌙 Ver en modo noche</button>
     </div>
   </section>
+
   <!-- ===== BARRE DE CONFIANCE ===== -->
   <div class="trust-bar">
     <div class="trust-item">
@@ -121,12 +122,11 @@
       <span>Pago seguro</span>
     </div>
   </div>
- 
 
   <!-- ===== PRODUIT ===== -->
   <section class="section product" id="producto">
     <div class="product-img">
-                  <img id="product-photo" src="images/reloj-negro.jpg" alt="Reloj VELOX para coche" onerror="this.style.display='none'">
+      <img id="product-photo" src="images/reloj-negro.jpg" alt="Reloj VELOX para coche" onerror="this.style.display='none'">
       <span class="product-placeholder">VELOX</span>
     </div>
 
@@ -136,7 +136,11 @@
       <p class="price">29,90 € <span>IVA incluido</span></p>
 
       <p class="label">Color: <strong id="color-name">Negro</strong></p>
-      
+      <div class="colors">
+        <button class="color-btn active" data-color="negro" data-name="Negro" style="--c:#111"></button>
+        <button class="color-btn" data-color="plata" data-name="Plata" style="--c:#c9c9c9"></button>
+      </div>
+
       <p class="label">Cantidad:</p>
       <div class="qty">
         <button class="qty-btn" id="qty-minus" aria-label="Menos">−</button>
@@ -144,10 +148,6 @@
         <button class="qty-btn" id="qty-plus" aria-label="Más">+</button>
       </div>
       <p class="qty-note">Podrás confirmar la cantidad en la página de pago.</p>
-      <div class="colors">
-        <button class="color-btn active" data-color="negro" data-name="Negro" style="--c:#111"></button>
-        <button class="color-btn" data-color="plata" data-name="Plata" style="--c:#c9c9c9"></button>
-      </div>
 
       <ul class="product-list">
         <li>✓ Diámetro 43 mm</li>
@@ -156,11 +156,11 @@
         <li>✓ Compatible con todos los coches</li>
       </ul>
 
-      <!-- REMPLACER "#" PAR TON LIEN STRIPE -->
       <a href="#" class="btn btn-full" id="buy-btn">Comprar ahora · 29,90 €</a>
       <p class="secure">🔒 Pago seguro con tarjeta, Apple Pay y Google Pay</p>
     </div>
   </section>
+
   <!-- ===== AVANTAGES ===== -->
   <section class="section" id="ventajas">
     <h2 class="section-title">Por qué <span>VELOX</span></h2>
@@ -187,6 +187,7 @@
       </div>
     </div>
   </section>
+
   <!-- ===== FAQ ===== -->
   <section class="section" id="faq">
     <h2 class="section-title">Preguntas <span>frecuentes</span></h2>
@@ -221,6 +222,7 @@
     </div>
     <p class="copy">© 2026 VELOX · Albacete, España</p>
   </footer>
+
   <!-- ===== BOUTON WHATSAPP ===== -->
   <a href="https://wa.me/34624932768?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20el%20reloj%20VELOX" class="whatsapp" target="_blank" aria-label="Contactar por WhatsApp">
     <svg viewBox="0 0 24 24">
@@ -229,6 +231,7 @@
     </svg>
     <span>¿Dudas? Escríbenos</span>
   </a>
-    <script src="js/main.js"></script>
+
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
